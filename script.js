@@ -101,11 +101,11 @@
     })();
   } else { glow.remove(); }
 
-  /* ---------- sticky story: frame progress + stat counter ---------- */
+  /* ---------- sticky story: view switch + stat counter ---------- */
   const story = $(".story");
   const frame = $("#story-frame");
+  const views = $$(".story-view");
   const numEl = $("#story-num");
-  const chapters = $$(".story-chapter");
 
   function clamp01(v){ return Math.max(0, Math.min(1, v)); }
 
@@ -114,33 +114,36 @@
     const r = story.getBoundingClientRect();
     const total = r.height - innerHeight;
     const prog = total > 0 ? clamp01(-r.top / total) : 0;
+    const idx = Math.min(views.length - 1, Math.floor(prog * 3));
+
+    // subtle parallax drift on the frame
     if (frame) {
-      const t = prog * 2;                       // 0 → 2
-      const scale = 1 + Math.sin(prog * Math.PI) * 0.06;
-      const dx = (prog - 0.5) * 40;
-      frame.style.transform = `scale(${scale}) translateX(${dx}px)`;
+      const scale = 1 + Math.sin(prog * Math.PI) * 0.04;
+      frame.style.transform = `scale(${scale})`;
     }
-    // index number = current chapter
-    const idx = Math.min(2, Math.floor(prog * 3));
-    if (numEl && numEl.textContent !== String(idx + 1).padStart(2, "0")) {
-      numEl.textContent = String(idx + 1).padStart(2, "0");
-    }
+    // switch active product view per chapter
+    views.forEach((v, i) => v.classList.toggle("active", i === idx));
+    const label = String(idx + 1).padStart(2, "0");
+    if (numEl && numEl.textContent !== label) numEl.textContent = label;
   }
 
-  /* stat counter (fire once when a .chapter-stats enters view) */
+  /* stat counter (fire once when a .chapter-stats enters view; supports decimals) */
   const counterIO = new IntersectionObserver(entries => {
     entries.forEach(en => {
       if (!en.isIntersecting) return;
       counterIO.unobserve(en.target);
       $$(".stat-num", en.target).forEach(dt => {
-        const target = parseInt(dt.dataset.count, 10);
+        const raw = dt.dataset.count;
+        const target = parseFloat(raw);
         if (Number.isNaN(target)) return;
-        if (reduced) { dt.textContent = target.toLocaleString("en-US"); return; }
+        const dec = (raw.split(".")[1] || "").length;   // decimal places
+        const fmt = v => dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-US");
+        if (reduced) { dt.textContent = fmt(target); return; }
         const dur = 1200, t0 = performance.now();
         (function anim(now) {
           const k = clamp01((now - t0) / dur);
           const eased = 1 - Math.pow(1 - k, 3);
-          dt.textContent = Math.round(target * eased).toLocaleString("en-US");
+          dt.textContent = fmt(target * eased);
           if (k < 1) requestAnimationFrame(anim);
         })(t0);
       });
@@ -148,20 +151,27 @@
   }, { threshold: 0.5 });
   $$(".chapter-stats").forEach(g => counterIO.observe(g));
 
-  /* ---------- macro zoom: scroll-driven crop ---------- */
+  /* ---------- macro: scroll-driven view switch ---------- */
   const macro = $(".macro");
-  const zoom = $("#macro-zoom");
+  const mViews = $$(".macro-view");
+  const mNotes = $$(".macro-note");
+  const isStacked = () => matchMedia("(max-width:900px)").matches;
   function macroTick() {
-    if (!macro || !zoom || reduced) return;
+    if (!macro || !mViews.length) return;
+    if (isStacked()) {          // mobile: stack layout — first view stays, all notes active
+      mViews.forEach(v => v.classList.add("active"));
+      mNotes.forEach(n => { n.classList.add("active"); n.classList.remove("inactive"); });
+      return;
+    }
     const r = macro.getBoundingClientRect();
     const total = r.height - innerHeight;
     const p = total > 0 ? clamp01(-r.top / total) : 0;
-    // 3 keyframe crops: full → grille → ring
-    const scale = 1 + p * 0.9;
-    const ox = 50 + Math.sin(p * Math.PI) * 12;
-    const oy = 46 + Math.cos(p * Math.PI) * 8;
-    zoom.style.transform = `scale(${scale}) translate(${(ox - 50) * -1.2}%, ${(oy - 50) * -1.2}%)`;
-    zoom.style.transformOrigin = "center";
+    const idx = Math.min(mViews.length - 1, Math.floor(p * 3));
+    mViews.forEach((v, i) => v.classList.toggle("active", i === idx));
+    mNotes.forEach((n, i) => {
+      n.classList.toggle("active", i === idx);
+      n.classList.toggle("inactive", i !== idx);
+    });
   }
 
   /* ---------- unified rAF loop for scroll-driven work ---------- */
@@ -265,16 +275,24 @@
     return { scrollNudge(){} };
   })();
 
-  /* ---------- pause off-screen videos + hide play badge ---------- */
-  $$(".video-media video").forEach(v => {
-    v.addEventListener("play", () => v.closest(".video-media")?.classList.add("playing"));
-    v.addEventListener("pause", () => v.closest(".video-media")?.classList.remove("playing"));
-    new IntersectionObserver(en => {
-      en.forEach(i => {
-        if (!i.isIntersecting && !v.paused) v.pause();
-      });
-    }, { threshold: 0.4 }).observe(v);
-  });
+  /* ---------- behind: five-view switching ---------- */
+  const viewer = $("#viewer");
+  if (viewer) {
+    const img = viewer.querySelector(".behind-media img");
+    const tabs = $$(".vtab", viewer);
+    tabs.forEach(tab => tab.addEventListener("click", () => {
+      const src = tab.dataset.view, label = tab.dataset.label || "";
+      tabs.forEach(t => { t.classList.toggle("active", t === tab); t.setAttribute("aria-selected", String(t === tab)); });
+      img.classList.add("switching");
+      const swap = () => {
+        img.src = src; img.alt = label;
+        img.onload = () => img.classList.remove("switching");
+        // safety: also clear on error
+        img.onerror = () => img.classList.remove("switching");
+      };
+      swap();
+    }));
+  }
 
   // initial frame
   requestScrollFrame();

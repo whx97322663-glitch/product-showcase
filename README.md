@@ -7,14 +7,21 @@
 
 ```
 product-showcase/
-├── index.html   # 单页，10 章滚动叙事（preloader → hero → manifesto → sticky 三章 → 规格 → 细节 → 气流动画 → 设计背后 → CTA/页脚）
+├── index.html   # 单页，11 章滚动叙事（preloader → hero → manifesto → sticky 三章 → 规格 → 细节特写 → 磁吸风嘴 → 气流动画 → 设计背后 → CTA/页脚）
 ├── style.css    # :root 设计变量（bg #0a0a0f / accent 暖铜 #d9a066），全部样式
-├── script.js    # preloader / 自定义光标 / 辉光 / 滚动显现 / sticky 进度 / 数字跳动 / macro 缩放 / canvas 气流动画
+├── script.js    # preloader / 自定义光标 / 辉光 / 滚动显现 / sticky 视角切换 / 数字跳动 / 特写切换 / 五视图切换器 / canvas 气流动画
+├── PROMPTS.md   # 分区块提示词拆解（可投喂 AI 复现/修改单章）
 └── assets/
-    ├── hero.png            # 吹风机成品渲染（1.png）
+    ├── hero.png            # 成品渲染（3/4 黑底，1.png）
+    ├── front.png           # 正视图（→ 五视图切换器）
+    ├── back.png            # 后视图（→ sticky 章 02 CORE）
+    ├── side-controls.png   # 侧视按键（→ sticky 章 03 CLIMATE·IONS）
+    ├── side-filter.png     # 进风格栅特写（→ 细节章 01）
+    ├── buttons.png         # 按键特写（→ 细节章 02）
+    ├── nozzle.png          # 磁吸风嘴吸附特写（→ 细节章 03 + 风嘴章）
+    ├── quarter.png         # 前 3/4 视角（→ sticky 章 01 AIRFLOW + 五视图）
+    ├── exploded.png        # 磁吸风嘴爆炸分解（→ 风嘴章 + 设计背后）
     ├── process-blender.png # Blender Cycles 渲染设置截图
-    ├── showreel.mp4        # 场景渲染视频（25M，如嫌大可另压）
-    ├── scene.png           # 视频封面（方块世界）
     └── resume.pdf          # 作品集简历 PDF
 ```
 
@@ -23,13 +30,14 @@ product-showcase/
 | 章节 | 说明 |
 |------|------|
 | Preloader | AERIN 字标逐字揭示 + 进度条，揭幕 |
-| Hero | 产品渲染悬浮居中 + 超大标题 + 鼠标辉光 + scroll cue |
+| Hero | 产品渲染悬浮 + 超大标题 + 鼠标辉光 + scroll cue |
 | Manifesto | 超大字逐词揭示 |
-| Sticky 三章 | 产品 sticky，章节切换缩放/位移，数字滚动（01 AIRFLOW / 02 CORE / 03 CLIMATE·IONS） |
+| Sticky 三章 | 产品图 sticky + 三视角随章节交叉淡切（quarter / back / side-controls），数字跳动 |
 | 规格 | 参数排版列表，hover 逐条亮起 |
-| 细节 Macro | hero 图 scroll 驱动 zoom 裁切 |
+| 细节 Macro | sticky 三张真特写（格栅 / 按键 / 磁吸风嘴）随滚动切换，右侧注记同步高亮 |
+| 磁吸风嘴 | 爆炸分解图 + "一套磁吸，三种气流形态" 卖点 |
 | 气流动画 | canvas 粒子流场，鼠标扰动 |
-| 设计背后 | 渲染设置截图 + 渲染视频 + 成品对照 + 工具链（面试加分章） |
+| 设计背后 | 渲染设置截图 + **五视图交互切换器** + 爆炸图 + 工具链（面试加分章） |
 | CTA + 页脚 | 联系 / 简历下载 / 回顶部 |
 
 ## 可改项
@@ -47,5 +55,8 @@ node _serve.js   # 或任意静态服务器（python -m http.server 等），端
 
 ## 部署 GitHub Pages
 
-推仓库后 Settings → Pages 选目录 `product-showcase/` 即可；
-`assets/` 总量约 40M（主要是 25M 视频），在 1GB 限额内。
+- 线上地址：**https://whx97322663-glitch.github.io/product-showcase/**
+- 仓库：`whx97322663-glitch/product-showcase`（公开）
+- 构建：`.github/workflows/deploy-pages.yml` 标准 Pages 工作流，push 到 `main` 自动部署
+- 更新内容后：改本地文件 → `git add / commit / push`，约 1-2 分钟生效
+- 注意：本地目录里的 `_serve.js` 是本地预览用辅助脚本，不推仓库
