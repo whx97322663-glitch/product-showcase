@@ -8,7 +8,7 @@
 <title>AERIN · 驭风 X1 — 高速负离子电吹风机</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23d9a066' font-family='Georgia'>A</text></svg>">
 <link rel="preload" as="image" href="assets/hero.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=hero-tilt">
 </head>
 <body>
 <a class="skip" href="#main">跳转到内容</a>
@@ -64,7 +64,12 @@
       </div>
     </div>
     <figure class="hero-art" aria-label="驭风 X1 渲染图">
-      <img src="assets/hero.png" alt="AERIN 驭风 X1 高速电吹风机，黑色电影感渲染" width="1920" height="1080" fetchpriority="high">
+      <div class="hero-card">
+        <div class="hero-image">
+          <img src="assets/hero.png" alt="AERIN 驭风 X1 高速电吹风机，黑色电影感渲染" width="1920" height="1080" fetchpriority="high" draggable="false">
+          <span class="hero-tilt-hint" aria-hidden="true">3D 互动视角</span>
+        </div>
+      </div>
     </figure>
   </div>
   <div class="hero-cue" aria-hidden="true">
@@ -263,6 +268,6 @@
 
 </main>
 
-<script src="script.js"></script>
+<script src="script.js?v=hero-tilt"></script>
 </body>
 </html>

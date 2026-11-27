@@ -101,6 +101,49 @@
     })();
   } else { glow.remove(); }
 
+  /* ---------- hero image tilt ---------- */
+  const heroArt = $(".hero-art");
+  const heroCard = $(".hero-art .hero-card");
+  const tiltMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function resetHeroTilt() {
+    heroArt.classList.remove("is-tilting");
+    heroCard.style.removeProperty("--tilt-x");
+    heroCard.style.removeProperty("--tilt-y");
+  }
+
+  function syncHeroTilt() {
+    heroArt.classList.toggle("tilt-enabled", !tiltMotion.matches);
+    resetHeroTilt();
+  }
+
+  function tiltHero(event) {
+    if (tiltMotion.matches || !event.isPrimary) return;
+    if (event.pointerType !== "mouse" && !event.buttons) return;
+    // Measure the stationary wrapper so rotation never changes the hit area.
+    const { left, top, width, height } = heroArt.getBoundingClientRect();
+    const x = clamp01((event.clientX - left) / width) * 2 - 1;
+    const y = clamp01((event.clientY - top) / height) * 2 - 1;
+    heroCard.style.setProperty("--tilt-x", -y * 8 + "deg");
+    heroCard.style.setProperty("--tilt-y", x * 8 + "deg");
+    heroArt.classList.add("is-tilting");
+  }
+
+  if (heroCard) {
+    for (const event of ["pointerenter", "pointermove", "pointerdown"]) {
+      heroArt.addEventListener(event, tiltHero, { passive: true });
+    }
+    for (const event of ["pointerleave", "pointercancel", "lostpointercapture"]) {
+      heroArt.addEventListener(event, resetHeroTilt);
+    }
+    heroArt.addEventListener("pointerup", event => {
+      if (event.pointerType !== "mouse") resetHeroTilt();
+    });
+    addEventListener("blur", resetHeroTilt);
+    tiltMotion.addEventListener("change", syncHeroTilt);
+    syncHeroTilt();
+  }
+
   /* ---------- sticky story: view switch + stat counter ---------- */
   const story = $(".story");
   const frame = $("#story-frame");
