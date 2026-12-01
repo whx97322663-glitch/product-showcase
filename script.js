@@ -11,33 +11,27 @@
 
   /* ---------- preloader ---------- */
   const preloader = $("#preloader");
-  const preBar = $("#pre-bar");
-  document.body.classList.add("loading");
+  if (!reduced && matchMedia("(min-width: 769px)").matches && !location.hash) {
+    const preBar = $("#pre-bar");
+    preloader.hidden = false;
+    preBar.style.transition = "width .55s ease-out";
+    requestAnimationFrame(() => { preBar.style.width = "100%"; });
+    setTimeout(() => {
+      preloader.classList.add("done");
+      setTimeout(() => preloader.remove(), 1200);
+    }, 650);
+  }
 
-  function finishPreloader() {
-    preloader.classList.add("done");
-    document.body.classList.remove("loading");
-    setTimeout(() => preloader.remove(), 1200);
-  }
-  if (reduced) {
-    finishPreloader();
-  } else {
-    // fake-but-eased progress synced to hero image load
-    let p = 0;
-    const img = $(".hero-art img");
-    const step = () => {
-      p = Math.min(100, p + 4 + Math.random() * 9);
-      preBar.style.width = p + "%";
-      if (p < 100) requestAnimationFrame(step);
-      else {
-        // make sure the hero image is in before we lift the curtain
-        const go = () => setTimeout(finishPreloader, 300);
-        img.complete ? go() : img.addEventListener("load", go, { once: true });
-        img.addEventListener("error", go, { once: true });
-      }
-    };
-    requestAnimationFrame(step);
-  }
+  const mobileNav = $(".mobile-nav");
+  mobileNav.addEventListener("click", event => {
+    if (event.target.closest("a")) mobileNav.open = false;
+  });
+  mobileNav.addEventListener("keydown", event => {
+    if (event.key === "Escape" && mobileNav.open) {
+      mobileNav.open = false;
+      mobileNav.querySelector("summary").focus();
+    }
+  });
 
   /* ---------- header shrink ---------- */
   const header = $("#site-header");

@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0a0a0f">
 <title>AERIN · 驭风 X1 — 高速负离子电吹风机</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23d9a066' font-family='Georgia'>A</text></svg>">
-<link rel="preload" as="image" href="assets/hero.png">
-<link rel="stylesheet" href="style.css?v=hero-tilt">
+
+<link rel="stylesheet" href="style.css?v=responsive">
 </head>
 <body>
 <a class="skip" href="#main">跳转到内容</a>
@@ -21,7 +21,7 @@
 <div class="glow" id="glow" aria-hidden="true"></div>
 
 <!-- ============ 0 · PRELOADER ============ -->
-<div class="preloader" id="preloader" aria-hidden="true">
+<div class="preloader" id="preloader" hidden aria-hidden="true">
   <div class="preloader-mark">
     <span class="pre-char">A</span><span class="pre-char">E</span><span class="pre-char">R</span><span class="pre-char">I</span><span class="pre-char">N</span>
   </div>
@@ -43,6 +43,17 @@
     <a href="#behind">设计背后</a>
     <a href="#contact">联系</a>
   </nav>
+  <details class="mobile-nav">
+    <summary>菜单</summary>
+    <nav aria-label="章节导航">
+    <a href="#flow">气流</a>
+    <a href="#specs">规格</a>
+    <a href="#detail">细节</a>
+    <a href="#system">风嘴</a>
+    <a href="#behind">设计背后</a>
+    <a href="#contact">联系</a>
+  </nav>
+  </details>
   <a class="header-cta" href="assets/resume.pdf" target="_blank" rel="noopener">作品集 PDF ↓</a>
 </header>
 
@@ -66,7 +77,8 @@
     <figure class="hero-art" aria-label="驭风 X1 渲染图">
       <div class="hero-card">
         <div class="hero-image">
-          <img src="assets/hero.png" alt="AERIN 驭风 X1 高速电吹风机，黑色电影感渲染" width="1920" height="1080" fetchpriority="high" draggable="false">
+          <img src="assets/hero.webp" srcset="assets/hero-800.webp 800w, assets/hero.webp 1600w"
+               sizes="(max-width: 900px) calc(100vw - 48px), 54vw" alt="AERIN 驭风 X1 高速电吹风机，黑色电影感渲染" width="1920" height="1080" fetchpriority="high" draggable="false">
           <span class="hero-tilt-hint" aria-hidden="true">3D 互动视角</span>
         </div>
       </div>
@@ -96,9 +108,9 @@
   <div class="story-media">
     <div class="story-frame" id="story-frame">
       <div class="story-views" id="story-views">
-        <img class="story-view active" src="assets/quarter.png" alt="驭风 X1 前 3/4 视角，出风口环形灯带" width="1191" height="1704" loading="lazy">
-        <img class="story-view" src="assets/back.png" alt="驭风 X1 背面，无刷电机进气口" width="1191" height="1704" loading="lazy">
-        <img class="story-view" src="assets/side-controls.png" alt="驭风 X1 侧面按键，温控与负离子键位" width="1191" height="1704" loading="lazy">
+        <img class="story-view active" src="assets/quarter.webp" alt="驭风 X1 前 3/4 视角，出风口环形灯带" width="1191" height="1704" loading="lazy">
+        <img class="story-view" src="assets/back.webp" alt="驭风 X1 背面，无刷电机进气口" width="1191" height="1704" loading="lazy">
+        <img class="story-view" src="assets/side-controls.webp" alt="驭风 X1 侧面按键，温控与负离子键位" width="1191" height="1704" loading="lazy">
       </div>
     </div>
     <div class="story-index" id="story-index" aria-hidden="true"><span id="story-num">01</span></div>
@@ -159,9 +171,9 @@
 <section class="macro" id="detail">
   <div class="macro-stage">
     <div class="macro-views" id="macro-views">
-      <img class="macro-view active" src="assets/side-filter.png" alt="驭风 X1 进风格栅特写" width="1191" height="1704" loading="lazy">
-      <img class="macro-view" src="assets/buttons.png" alt="驭风 X1 按键特写，滚轮与温控键" width="1191" height="1704" loading="lazy">
-      <img class="macro-view" src="assets/nozzle.png" alt="磁吸风嘴吸附到出风口特写" width="1191" height="1704" loading="lazy">
+      <img class="macro-view active" src="assets/side-filter.webp" alt="驭风 X1 进风格栅特写" width="1191" height="1704" loading="lazy">
+      <img class="macro-view" src="assets/buttons.webp" alt="驭风 X1 按键特写，滚轮与温控键" width="1191" height="1704" loading="lazy">
+      <img class="macro-view" src="assets/nozzle.webp" alt="磁吸风嘴吸附到出风口特写" width="1191" height="1704" loading="lazy">
     </div>
   </div>
   <div class="macro-copy">
@@ -179,7 +191,7 @@
 <section class="nozzle" id="system">
   <div class="nozzle-grid">
     <div class="nozzle-media">
-      <img src="assets/exploded.png" alt="驭风 X1 磁吸风嘴爆炸分解图" width="1191" height="1704" loading="lazy">
+      <img src="assets/exploded.webp" alt="驭风 X1 磁吸风嘴爆炸分解图" width="1191" height="1704" loading="lazy">
     </div>
     <div class="nozzle-copy">
       <p class="eyebrow reveal">06 / NOZZLE SYSTEM</p>
@@ -214,24 +226,24 @@
     </div>
     <div class="behind-grid">
       <figure class="behind-item reveal">
-        <div class="behind-media"><img src="assets/process-blender.png" alt="Blender Cycles 渲染设置界面" width="1920" height="1080" loading="lazy"></div>
+        <div class="behind-media"><img src="assets/process-blender.webp" alt="Blender Cycles 渲染设置界面" width="1920" height="1080" loading="lazy"></div>
         <figcaption><span>过程 / Blender</span>Cycles 渲染设置 · 灯光与采样</figcaption>
       </figure>
       <figure class="behind-item behind-viewer reveal" id="viewer">
         <div class="behind-media">
-          <img src="assets/hero.png" alt="驭风 X1 多视角切换" width="1920" height="1080">
+          <img src="assets/hero.webp" alt="驭风 X1 多视角切换" width="1920" height="1080" loading="lazy">
           <div class="viewer-tabs" role="tablist" aria-label="渲染视角切换">
-            <button class="vtab active" data-view="assets/hero.png" data-label="成品渲染" role="tab" aria-selected="true">成品</button>
-            <button class="vtab" data-view="assets/front.png" data-label="正视图" role="tab" aria-selected="false">正视</button>
-            <button class="vtab" data-view="assets/side-controls.png" data-label="侧视图" role="tab" aria-selected="false">侧视</button>
-            <button class="vtab" data-view="assets/back.png" data-label="后视图" role="tab" aria-selected="false">后视</button>
-            <button class="vtab" data-view="assets/quarter.png" data-label="3/4 视角" role="tab" aria-selected="false">3/4</button>
+            <button class="vtab active" data-view="assets/hero.webp" data-label="成品渲染" role="tab" aria-selected="true">成品</button>
+            <button class="vtab" data-view="assets/front.webp" data-label="正视图" role="tab" aria-selected="false">正视</button>
+            <button class="vtab" data-view="assets/side-controls.webp" data-label="侧视图" role="tab" aria-selected="false">侧视</button>
+            <button class="vtab" data-view="assets/back.webp" data-label="后视图" role="tab" aria-selected="false">后视</button>
+            <button class="vtab" data-view="assets/quarter.webp" data-label="3/4 视角" role="tab" aria-selected="false">3/4</button>
           </div>
         </div>
         <figcaption><span>交互 / 五视图</span>同一渲染，五个视角 · 点击切换</figcaption>
       </figure>
       <figure class="behind-item reveal">
-        <div class="behind-media"><img src="assets/exploded.png" alt="驭风 X1 磁吸风嘴爆炸分解渲染" width="1191" height="1704" loading="lazy"></div>
+        <div class="behind-media"><img src="assets/exploded.webp" alt="驭风 X1 磁吸风嘴爆炸分解渲染" width="1191" height="1704" loading="lazy"></div>
         <figcaption><span>结构 / Exploded</span>磁吸风嘴爆炸分解 · 装配关系</figcaption>
       </figure>
     </div>
@@ -268,6 +280,6 @@
 
 </main>
 
-<script src="script.js?v=hero-tilt"></script>
+<script src="script.js?v=responsive"></script>
 </body>
 </html>
