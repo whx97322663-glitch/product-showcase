@@ -190,26 +190,40 @@
 
   /* ---------- macro: scroll-driven view switch ---------- */
   const macro = $(".macro");
+  const macroPanel = $(".macro-panel");
   const mViews = $$(".macro-view");
   const mNotes = $$(".macro-note");
-  const isStacked = () => matchMedia("(max-width:900px)").matches;
-  function macroTick() {
-    if (!macro || !mViews.length) return;
-    if (isStacked()) {          // mobile: stack layout — first view stays, all notes active
-      mViews.forEach(v => v.classList.add("active"));
-      mNotes.forEach(n => { n.classList.add("active"); n.classList.remove("inactive"); });
-      return;
-    }
-    const r = macro.getBoundingClientRect();
-    const total = r.height - innerHeight;
-    const p = total > 0 ? clamp01(-r.top / total) : 0;
-    const idx = Math.min(mViews.length - 1, Math.floor(p * 3));
-    mViews.forEach((v, i) => v.classList.toggle("active", i === idx));
-    mNotes.forEach((n, i) => {
-      n.classList.toggle("active", i === idx);
-      n.classList.toggle("inactive", i !== idx);
+  let activeMacro = 0;
+
+  function setMacro(index) {
+    if (activeMacro === index) return;
+    activeMacro = index;
+    mViews.forEach((view, i) => {
+      view.classList.toggle("active", i === index);
+      view.setAttribute("aria-hidden", String(i !== index));
     });
+    mNotes.forEach((note, i) => note.setAttribute("aria-pressed", String(i === index)));
   }
+
+  function macroScrollRange() {
+    return {
+      start: scrollY + macro.getBoundingClientRect().top - header.offsetHeight,
+      distance: macro.offsetHeight - macroPanel.offsetHeight,
+    };
+  }
+
+  function macroTick() {
+    const { start, distance } = macroScrollRange();
+    if (distance <= 0) return;
+    const progress = clamp01((scrollY - start) / distance);
+    setMacro(Math.min(mViews.length - 1, Math.floor(progress * mViews.length)));
+  }
+
+  mNotes.forEach((note, index) => note.addEventListener("click", () => {
+    setMacro(index);
+    const { start, distance } = macroScrollRange();
+    if (distance > 0) scrollTo({ top: start + distance * (index + .5) / mNotes.length, behavior: "instant" });
+  }));
 
   /* ---------- unified rAF loop for scroll-driven work ---------- */
   let ticking = false;

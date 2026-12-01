@@ -8,7 +8,7 @@
 <title>AERIN · 驭风 X1 — 高速负离子电吹风机</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23d9a066' font-family='Georgia'>A</text></svg>">
 
-<link rel="stylesheet" href="style.css?v=responsive">
+<link rel="stylesheet" href="style.css?v=detail-scroll">
 </head>
 <body>
 <a class="skip" href="#main">跳转到内容</a>
@@ -168,21 +168,23 @@
 </section>
 
 <!-- ============ 7 · MACRO ============ -->
-<section class="macro" id="detail">
-  <div class="macro-stage">
-    <div class="macro-views" id="macro-views">
-      <img class="macro-view active" src="assets/side-filter.webp" alt="驭风 X1 进风格栅特写" width="1191" height="1704" loading="lazy">
-      <img class="macro-view" src="assets/buttons.webp" alt="驭风 X1 按键特写，滚轮与温控键" width="1191" height="1704" loading="lazy">
-      <img class="macro-view" src="assets/nozzle.webp" alt="磁吸风嘴吸附到出风口特写" width="1191" height="1704" loading="lazy">
+<section class="macro" id="detail" aria-labelledby="macro-title">
+  <div class="macro-panel">
+    <div class="macro-stage">
+      <div class="macro-views" id="macro-views">
+        <img class="macro-view active" src="assets/side-filter.webp" alt="驭风 X1 进风格栅特写" width="1191" height="1704" loading="lazy">
+        <img class="macro-view" src="assets/buttons.webp" alt="驭风 X1 按键特写，滚轮与温控键" width="1191" height="1704" loading="lazy" aria-hidden="true">
+        <img class="macro-view" src="assets/nozzle.webp" alt="磁吸风嘴吸附到出风口特写" width="1191" height="1704" loading="lazy" aria-hidden="true">
+      </div>
     </div>
-  </div>
-  <div class="macro-copy">
-    <p class="eyebrow reveal">05 / MACRO</p>
-    <h2 class="reveal">细节，是放大的诚实。</h2>
-    <div class="macro-notes">
-      <p class="macro-note active" data-macro="0"><span class="mono-num">01</span> 进风格栅 — 0.2mm 蜂窝开孔，风道即纹理</p>
-      <p class="macro-note" data-macro="1"><span class="mono-num">02</span> 按键阻尼 — 28gf 确认感，滚轮随档位亮灯</p>
-      <p class="macro-note" data-macro="2"><span class="mono-num">03</span> 磁吸风嘴 — 0.3s 吸附到位，咔的一声</p>
+    <div class="macro-copy">
+      <p class="eyebrow reveal">05 / MACRO</p>
+      <h2 class="reveal" id="macro-title">细节，是放大的诚实。</h2>
+      <div class="macro-notes" role="group" aria-label="特写切换">
+        <button type="button" class="macro-note" aria-controls="macro-views" aria-pressed="true"><span class="mono-num" aria-hidden="true">01</span><span>进风格栅 — 0.2mm 蜂窝开孔，风道即纹理</span></button>
+        <button type="button" class="macro-note" aria-controls="macro-views" aria-pressed="false"><span class="mono-num" aria-hidden="true">02</span><span>按键阻尼 — 28gf 确认感，滚轮随档位亮灯</span></button>
+        <button type="button" class="macro-note" aria-controls="macro-views" aria-pressed="false"><span class="mono-num" aria-hidden="true">03</span><span>磁吸风嘴 — 0.3s 吸附到位，咔的一声</span></button>
+      </div>
     </div>
   </div>
 </section>
@@ -280,6 +282,6 @@
 
 </main>
 
-<script src="script.js?v=responsive"></script>
+<script src="script.js?v=detail-scroll"></script>
 </body>
 </html>
